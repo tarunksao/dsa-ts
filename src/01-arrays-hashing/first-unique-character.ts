@@ -8,27 +8,32 @@ Examples: "leetcode" -> 0; "aabb" -> -1
 We need to iterate through the given string to find out the first character which doesn't repeat in that string and return the index of that character. In case there is no such character, we will return -1. Even if we find more than one such character, we will still return the index of the first non-repetitive character. Some quick questions:-
     i. What's the max length?
     ii. Only lowercase a–z?
+I am assuming lower case a-z, and length upto 10^5.
 
 2. Examples:-
- - "leetcode" -> first non-repetitive character present is l which is at index 0, thus answer is 0.
- - "aabb" -> No non-repetitive character present thus answer is -1.
+ - "leetcode" -> first non-repeating character present is l which is at index 0, thus answer is 0.
+ - "aabb" -> No non-repeating character present thus answer is -1.
  - "" -> Empty string, thus answer is -1. (Edge case)
- - "aaaaaa" -> No non-repetitive character present thus answer is -1.
- - "z" -> only one character is present in the string which is definitely non-repetitive, thus answer is 0.
+ - "aaaaaa" -> No non-repeating character present thus answer is -1.
+ - "z" -> only one character is present in the string which is definitely non-repeating, thus answer is 0.
 
 3. Brute Force:-
-We will first check for the edge cases like an empty string or a string containing only one element. Then we will run a nested loop, outer one from i to n, and inner one from j = o to n where we will check if any character at j matches the character at i, we will check it for j !== i. If there is no such str[i] for which there is a matching str[j] , I will return i else we will return -1.
+We will run a nested loop, outer one from i to n, and inner one from j = 0 to n where we will check if any character at j matches the character at i for every j !== i. If we find an str[i] for which there is no matching str[j], we will return that i else we will return -1.
  - Time Complexity -> O(n^2)
  - Space Complexity -> O(1)
 
 4. Optimal Idea:-
- - Decision:- An optimal idea here can be that instead of using a nested loops, we will run two separate loops. One loop will be for counting and recording the frequency of each characters in an map/object. The other loop will be for finding for finding the first character with frequency 1 and returning it's index.
+ - Decision:- An optimal idea here can be that instead of using a nested loop, we will run two separate loops. One loop will count and record the frequency of each characters in an Map. The other loop will be to find the first character with frequency 1 and return it's index.
  - Rationale:- This will reduce the time complexity from O(n^2) to O(n). Even though we are iterating through each element twice, we are not iterating through each element n times.
- - Trade-off:- The optimal version uses extra memory for the counts, and brute force uses none..
+ - Trade-off:- The optimal version uses extra memory for the counts, and brute force uses none.
+Better Version:- 
+ - D: Count the characters in one pass, then find the first count of 1 in a second pass. 
+ - R: Two passes is O(n), versus O(n²) for comparing every pair. 
+ - T: It needs memory for the counts, O(k) for k distinct characters. That's constant for a–z. Brute force needs no extra memory, but it's too slow beyond a few thousand characters.
 
 5. Pseudo Code:- 
-Step 1 -> Assume an object obj = {}
-Step 2 -> loop i from 0 to str.length and store the frequency of each character in obj
+Step 1 -> Assume a Map counts = new Map()
+Step 2 -> loop i from 0 to str.length and store the frequency of each character in counts
 Step 3 -> Again loop i from 0 to str.length and return i if a character with frequency 1 is found
 Step 4 -> return -1 if no character found with frequency 1.
 
@@ -49,7 +54,6 @@ export function firstUniqueCharBrute(str: string): number {
   return -1;
 }
 
-// console.log(firstUniqueCharBrute("aabb")); // -1
 export function firstUniqueChar(str: string): number {
   const counts = new Map<string, number>();
   for (let i = 0; i < str.length; i++) {
@@ -61,7 +65,6 @@ export function firstUniqueChar(str: string): number {
   }
   return -1;
 }
-// console.log(firstUniqueChar("aabcddee")); // 2
 
 /* 
 7. Dry Run:-
@@ -84,5 +87,5 @@ Final Answer = 2.
 "abcde" -> 0 // all unique characters.
 
 9. Complexity:-
-For optimised code, the time complexity is O(n) and space complexity is also O(n). Space complexity can be O(1) if only lower case characters are allowed in the input since in the worst case the object will contain 26 characters. However, if both Upper and Lower case characters are allowed, then the object will contain 52 characters in the worst case scenario.
+For optimised code, the time complexity is O(n) and space complexity is also O(k) where k os number of distinct characters. Space complexity can be considered O(1) if only lower case characters are allowed in the input since in the worst case the Map will contain 26 characters. However, if both Upper and Lower case characters are allowed, then the Map will contain 52 characters in the worst case scenario. Still we can consider it as O(1) since 52 characters is also not very large.
 */
