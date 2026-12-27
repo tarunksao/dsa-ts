@@ -23,7 +23,7 @@ We will run a nested loop, outer one from i to n, and inner one from j = 0 to n 
  - Space Complexity -> O(1)
 
 4. Optimal Idea:-
- - Decision:- An optimal idea here can be that instead of using a nested loop, we will run two separate loops. One loop will count and record the frequency of each characters in an Map. The other loop will be to find the first character with frequency 1 and return it's index.
+ - Decision:- An optimal idea here can be that instead of using a nested loop, we will run two separate loops. One loop will count and record the frequency of each characters in an Map. The other loop will be to find the first character with frequency 1 and return its index.
  - Rationale:- This will reduce the time complexity from O(n^2) to O(n). Even though we are iterating through each element twice, we are not iterating through each element n times.
  - Trade-off:- The optimal version uses extra memory for the counts, and brute force uses none.
 Better Version:- 
@@ -69,15 +69,15 @@ export function firstUniqueChar(str: string): number {
 /* 
 7. Dry Run:-
 str -> "aab"
-obj = {}
-i = 0 -> obj = {a:1}
-i = 1 -> obj = {a:2}
-i = 2 -> obj = {a:2, b:1}
+counts = new Map();
+i = 0 -> counts = {a:1}
+i = 1 -> counts = {a:2}
+i = 2 -> counts = {a:2, b:1}
 i = 3 -> loop ends
 
-i = 0 -> str[i] = a -> obj['a'] = 2
-i = 1 -> str[i] = a -> obj ['a'] = 2
-i = 2 -> str[i] = b -> obj['b'] = 1 -> return 2
+i = 0 -> str[i] = a -> counts.get('a') = 2
+i = 1 -> str[i] = a -> counts.get('a') = 2
+i = 2 -> str[i] = b -> counts.get('b') = 1 -> return 2
 Final Answer = 2.
 
 8. Edge case:- 
@@ -87,5 +87,6 @@ Final Answer = 2.
 "abcde" -> 0 // all unique characters.
 
 9. Complexity:-
-For optimised code, the time complexity is O(n) and space complexity is also O(k) where k os number of distinct characters. Space complexity can be considered O(1) if only lower case characters are allowed in the input since in the worst case the Map will contain 26 characters. However, if both Upper and Lower case characters are allowed, then the Map will contain 52 characters in the worst case scenario. Still we can consider it as O(1) since 52 characters is also not very large.
+For optimised code, the time complexity is O(n) and space complexity is also O(k) where k is the number of distinct characters. Space complexity can be considered O(1) if only lower case characters are allowed in the input since in the worst case the Map will contain 26 characters. However, if both Upper and Lower case characters are allowed, then the Map will contain 52 characters in the worst case scenario, and we can consider it as O(1) since 52 is the upper limit and size will not grow with input.
+Follow-up:- What if the characters arrive one-at-a-time, as a stream?
 */
