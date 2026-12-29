@@ -19,7 +19,7 @@ Step 4: loop ends, data returned is [{id:p1, name:Pen}, {id:p3, name: Pad}]
 
 Remaining gate check 2: Debug
 A teammate wrote this. The tests pass and the output is correct, but on real data (5000 products and 3000 selections) the page is slow.
-*/
+
 
 type Product = { id: string; name: string };
 type Select = { productId: string };
@@ -30,7 +30,7 @@ function pickSelected(products: Product[], selected: Select[]): Product[] {
   });
 }
 
-/* 
+ 
 Answer of the following:
 1. What is the root cause? -> On every step of filter, `const selectedIds = new Set(selected.map((s) => s.productId));` is run which creates a new Set everytime.
 2. What's the actual cost in terms on n and m? Roughly how many steps is that with these sizes? -> Considering products to be of size n and selected to be of size m, the actual cost will be O(n*m) because for every iteration of products, selected gets iterated upon m times. This will result in roughly 15000 steps.
